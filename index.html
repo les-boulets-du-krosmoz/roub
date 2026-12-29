@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Guide du Roublard pour les Noobs</title>
-<meta name="claude:search" content="Guide interactif en français pour apprendre à jouer Roublard dans Dofus. Site en plusieurs pages : accueil, 28 exercices en sept sections avec plusieurs situations chacun, calculateur de Combo, tours, sorts et conseils, chacune avec un exercice de placement sur une grille isométrique : bombes, Combo, murs, poussée, Aimantation, protection des bombes, Entourloupe. Suivi de recettes de tours à 12 PA par élément et des sorts à connaître. Barre de sorts de combat avec icônes, mannequins d'entraînement. Fond bleu pétrole, accents orange. Dans l'esprit des sites d'entraînement de classe.">
-<meta name="description" content="Apprends à jouer Roublard dans Dofus : 28 exercices de placement de bombes, un calculateur de Combo et des tours prêts à jouer.">
+<meta name="claude:search" content="Guide interactif en français pour apprendre à jouer Roublard dans Dofus. Site en plusieurs pages : accueil, 34 exercices en huit sections avec plusieurs situations chacun, calculateur de Combo, tours, sorts et conseils, chacune avec un exercice de placement sur une grille isométrique : bombes, Combo, murs, poussée, Aimantation, protection des bombes, Entourloupe. Suivi de recettes de tours à 12 PA par élément et des sorts à connaître. Barre de sorts de combat avec icônes, mannequins d'entraînement. Fond bleu pétrole, accents orange. Dans l'esprit des sites d'entraînement de classe.">
+<meta name="description" content="Apprends à jouer Roublard dans Dofus : 34 exercices de placement de bombes, un calculateur de Combo et des tours prêts à jouer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -34,7 +34,7 @@ button:disabled{opacity:.45;cursor:default}
 #gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:28px}
 #gs button{background:#0a3a3d;color:#fff;text-align:left;padding:14px;border-radius:12px;font-size:18px;display:block}
 #gs small{display:block;font-weight:400;font-size:14px;color:#b9dad6;margin-top:4px}#gs i{display:block;height:7px;border-radius:4px;background:#062628;margin-top:10px;overflow:hidden}#gs i b{display:block;height:100%;background:var(--acc)}
-#sits{margin-bottom:10px;padding:3px}#sits button{flex:none;background:#0a3a3d;color:#e6f5f2}#sits small{display:block;font-weight:400;font-size:13px;line-height:1.1}#goal p{margin:8px 0 0}#goal summary{cursor:pointer;font-weight:700;padding:10px 0 2px;min-height:34px}#sits button[aria-current=true]{background:#f3e8cf;color:#2a1c0c}
+#sits{margin-bottom:10px;padding:3px}#sits button{flex:none;background:#0a3a3d;color:#e6f5f2}#sits small{display:block;font-weight:400;font-size:13px;line-height:1.1}#goal p{margin:8px 0 0}#lb summary,#goal summary{cursor:pointer;font-weight:700;padding:10px 0 2px;min-height:34px}#sits button[aria-current=true]{background:#f3e8cf;color:#2a1c0c}
 #tabs .pp{display:flex;gap:4px;margin-top:auto}#tabs .pp i{width:14px;height:6px;border-radius:3px;background:#5c7c7a}#tabs .pp i.y{background:var(--acc)}
 </style>
 <nav id="nav" class="scroll" aria-label="Pages"><a href="#accueil">Accueil</a><a href="#exercices">Exercices</a><a href="#combos">Combos</a><a href="#tours">Tours</a><a href="#les-sorts">Sorts</a><a href="#conseils">Conseils</a></nav>
@@ -361,15 +361,28 @@ const LV0=[
  me:{x:4,y:6},foes:[{x:4,y:1,hit:1,reach:7}],bombs:[{x:1,y:6,el:'E',c:3}],pa:3,turns:1,sp:'X',ok:s=>s.turn>s.T&&!s.hm,sol:[]},
 {t:'Le mur hors de vue',b:'<p>L\'ennemi est caché : impossible de poser une bombe à côté de lui. Mais un mur n\'a pas besoin de ligne de vue, et Botte peut envoyer une bombe là où tu ne vois pas.</p><p>Vise la case collée à la bombe, du côté opposé à la direction voulue : elle part de 3 cases, même derrière un rocher. Tu peux aussi poser une bombe décalée exprès pour la pousser ensuite sur le côté.</p>',g:'enferme l\'ennemi caché dans un mur.',w:'Quand la case est inaccessible, cherche d\'où une bombe pourrait y glisser. C\'est la force de Botte.',
  me:{x:4,y:7},foes:[{x:4,y:3}],bombs:[{x:2,y:3,el:'E',c:3}],pa:6,turns:1,sp:'EW',ok:s=>s.foes.some((f,i)=>s.ev.some(e=>e.t==='wall'&&e.own&&e.foe===i)&&(!s.gc||boom(s,e=>e.cnt[i]>1&&e.hit[i]>=s.gc)))&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
+{t:'Amener une bombe',b:'<p>Botte pousse tes bombes en croix autour de la case visée. Plus la bombe est proche du centre, plus elle part loin : 3 cases si elle est collée, 2 cases à distance 2, 1 case à distance 3.</p><p>Vise du côté opposé à l\'ennemi, puis déclenche. Botte se lance en ligne.</p>',g:'amène ta bombe près de l\'ennemi et fais-la exploser sur lui.',w:'Le côté visé donne la direction, la distance au centre donne le nombre de cases.',
+ me:{x:4,y:7},foes:[{x:4,y:1}],bombs:[{x:4,y:5,el:'E',c:3}],pa:3,turns:1,sp:'WD',ok:s=>boom(s,e=>nb(e)>=s.foes.length),sol:[]},
+{t:'Botte, Aimantation, explosion',b:'<p>L\'ennemi est caché et aucune bombe ne peut être posée près de lui. Mais Aimantation n\'a pas besoin de ligne de vue : il suffit que tes deux bombes soient en croix avec lui.</p><p>L\'enchaînement : deux bombes, Botte pour en glisser une dans l\'axe, Aimantation sur l\'ennemi, Dernier Souffle pour charger, puis le Détonateur.</p>',g:'touche l\'ennemi avec deux bombes, à Combo VI ou plus.',w:'Botte place, Aimantation rapproche et charge, le boost et le Détonateur finissent. Chaque sort prépare le suivant.',
+ me:{x:4,y:7},foes:[{x:4,y:2}],pa:12,turns:1,sp:'EWAZD',ok:s=>boom(s,e=>e.cnt[0]>1&&e.hit[0]>=6)&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
+{t:'L\'échange et le repli',abri:1,b:'<p>Tu es trop près d\'un tireur. Pose une bombe à l\'abri, puis Entourloupe : tu prends sa place, elle prend la tienne, à côté de lui.</p><p>Depuis ta cachette, pose la seconde bombe, charge avec Dernier Souffle et déclenche. Choisis une cachette d\'où tu vois encore la case dont tu as besoin.</p>',g:'touche l\'ennemi avec deux bombes, à Combo VI ou plus, et termine hors de sa vue.',w:'Une seule Entourloupe pour attaquer et te protéger. Dernier Souffle te laisse une vie, mais il ne te voit plus.',
+ me:{x:4,y:4},foes:[{x:4,y:2,hit:1,reach:7}],pa:11,turns:1,sp:'EXZD',ok:s=>boom(s,e=>e.cnt[0]>1&&e.hit[0]>=6)&&s.turn>s.T&&!s.hm,sol:[]},
+{t:'Corriger l\'échange',b:'<p>Après Entourloupe, ta bombe est à ton ancienne place, mais pas forcément dans l\'axe pour faire un mur.</p><p>Botte la décale où il faut. Ajoute la seconde bombe pour fermer le mur sur l\'ennemi, puis déclenche.</p>',g:'enferme l\'ennemi dans un mur, puis touche-le avec deux bombes.',w:'Un placement presque bon se rattrape. Avant de renoncer, regarde ce que Botte peut décaler.',
+ me:{x:4,y:4},foes:[{x:4,y:2}],pa:11,turns:1,sp:'EXWD',ok:s=>s.ev.some(e=>e.t==='wall'&&e.own&&e.foe===0)&&boom(s,e=>e.cnt[0]>1)&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
+{t:'Regrouper et charger',b:'<p>Deux ennemis trop éloignés l\'un de l\'autre pour les toucher ensemble. Recel en ramène un vers toi, à côté de l\'autre.</p><p>Deux bombes autour du groupe, Dernier Souffle pour charger, puis le Détonateur : chacun prend deux explosions.</p>',g:'touche les deux ennemis avec deux bombes chacun, à Combo V ou plus.',w:'Trois PA pour déplacer un ennemi, et tes deux explosions comptent double.',
+ me:{x:4,y:7},foes:[{x:4,y:2},{x:1,y:3}],pa:11,turns:1,sp:'ERZD',ok:s=>boom(s,e=>s.foes.every((f,i)=>e.cnt[i]>1&&e.hit[i]>=5))&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
+{t:'Le guerrier et Kaboom',b:'<p>Ton guerrier est collé à l\'ennemi : impossible de placer deux bombes sans le toucher.</p><p>Pose-les quand même, puis Kaboom pour le couvrir. Kaboom et Mousquet ajoutent chacun 1 Combo. Le Détonateur en dernier.</p>',g:'touche l\'ennemi avec deux bombes, à Combo IV ou plus, sans blesser ton allié.',w:'Kaboom protège et charge à la fois. Dans une équipe avec un corps à corps, c\'est ton meilleur boost.',
+ me:{x:4,y:7},foes:[{x:4,y:2}],allies:[{x:4,y:3,g:'w'}],pa:11,turns:1,sp:'EKQD',ok:s=>boom(s,e=>e.cnt[0]>1&&e.hit[0]>=4)&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
 {t:'Terrain libre',free:1,b:'<p>Aucun objectif : 12 PA et 5 PM par tour, tous les sorts du guide et les vraies relances. Teste un placement avant de le jouer.</p><p>Les ennemis ne bougent pas et ne frappent pas.</p>',g:'essaie autant que tu veux.',w:'',
  me:{x:4,y:6},foes:[{x:4,y:3},{x:2,y:2},{x:6,y:1}],allies:[{x:2,y:5,g:'w'}],rocks:[{x:1,y:4},{x:6,y:4}],pa:12,pm:5,turns:99,sp:'METDPBRQAXKZOUW',ok:()=>false,sol:[]}];
 const GR=[['Les bases',['Le combo de départ','La réaction en chaîne','Le premier mur','Trois bombes, pas plus']],
 ['Déplacer l\'ennemi',['Pousser dans le mur','Garder l\'ennemi dans le mur','Pousser en diagonale','Attirer dans l\'explosion']],
-['Déplacer ses bombes',['L\'Aimantation','L\'Entourloupe','Le mur par Entourloupe','Compléter le mur','Le mur par Botte','Se mettre à l\'abri']],
-['Tenir et protéger',['Dévier l\'ennemi','Hors de portée','La bombe piégée','Poudre en réserve','Botte et son bouclier','Kaboom au contact']],
+['Déplacer ses bombes',['L\'Aimantation','L\'Entourloupe','Le mur par Entourloupe','Compléter le mur','Se mettre à l\'abri']],
+['Tenir et protéger',['Dévier l\'ennemi','Hors de portée','La bombe piégée','Poudre en réserve','Kaboom au contact']],
 ['Gros tours',['Le gros tour 1','Le tour 1 prudent','Sortir du contact','L\'examen']],
 ['Jouer en équipe',['Épargner un allié','Dégager un allié','Couvrir un allié']],
-['Combinaisons',['Le mur hors de vue']],
+['Botte',['Amener une bombe','Le mur par Botte','Le mur hors de vue','Botte et son bouclier']],
+['Combinaisons',['Botte, Aimantation, explosion','L\'échange et le repli','Corriger l\'échange','Regrouper et charger','Le guerrier et Kaboom']],
 ['Terrain libre',['Terrain libre']]];
 const LV=GR.flatMap(([g,t],q)=>t.map(n=>({...LV0.find(l=>l.t===n),q})));
 // Positions des leçons.
@@ -401,7 +414,13 @@ for(const [t,b] of Object.entries({
 "Dégager un allié":{me:{x:3,y:3},foes:[{x:5,y:2},{x:5,y:6}],allies:[{x:7,y:6,g:"w"}],bombs:[{x:7,y:4,el:"E",c:3}],sol:[["R",7,4],["D",5,4]]},
 "Couvrir un allié":{me:{x:4,y:0},foes:[{x:2,y:4},{x:2,y:6}],allies:[{x:5,y:5,g:"w"}],bombs:[{x:3,y:5,el:"E",c:3}],sol:[["K",4,5],["D",3,5]]},
 "Se mettre à l'abri":{me:{x:3,y:3},foes:[{x:3,y:7,hit:1,reach:7}],bombs:[{x:3,y:1,el:"E",c:3}],rocks:[{x:5,y:4},{x:6,y:3},{x:1,y:5}],sol:[["X",3,1],"end"]},
-"Le mur hors de vue":{me:{x:3,y:6},foes:[{x:2,y:2}],bombs:[{x:5,y:2,el:"E",c:3}],rocks:[{x:7,y:1},{x:3,y:5},{x:7,y:0}],sol:[["E",0,5],["W",0,6]]}
+"Le mur hors de vue":{me:{x:3,y:6},foes:[{x:2,y:2}],bombs:[{x:5,y:2,el:"E",c:3}],rocks:[{x:7,y:1},{x:3,y:5},{x:7,y:0}],sol:[["E",0,5],["W",0,6]]},
+"Amener une bombe":{me:{x:3,y:4},foes:[{x:7,y:6}],bombs:[{x:4,y:7,el:"E",c:3}],rocks:[{x:7,y:7},{x:2,y:7}],sol:[["W",3,7],["D",6,7]]},
+"L'échange et le repli":{me:{x:6,y:6},foes:[{x:6,y:7,hit:1,reach:7}],bombs:[],rocks:[{x:7,y:5},{x:2,y:3}],sol:[["E",7,3],["X",7,3],["E",6,5],["Z",7,3],["D",6,6],"end"]},
+"Regrouper et charger":{me:{x:3,y:6},foes:[{x:5,y:5},{x:1,y:4}],bombs:[],rocks:[{x:7,y:3},{x:5,y:1}],sol:[["E",2,4],["E",1,5],["R",5,5],["Z",3,6],["D",2,4]]},
+"Botte, Aimantation, explosion":{me:{x:1,y:7},foes:[{x:5,y:7}],bombs:[],rocks:[{x:0,y:4},{x:2,y:7}],sol:[["E",2,5],["E",1,5],["W",1,5],["A",5,5],["Z",1,7],["D",4,5]]},
+"Corriger l'échange":{me:{x:2,y:7},foes:[{x:1,y:6}],bombs:[],rocks:[{x:2,y:0},{x:1,y:4}],sol:[["E",5,6],["X",5,6],["W",5,7],["E",1,5],["D",1,5]]},
+"Le guerrier et Kaboom":{me:{x:0,y:3},foes:[{x:5,y:1}],allies:[{x:5,y:2,g:"w"}],bombs:[],rocks:[{x:2,y:4},{x:4,y:2}],sol:[["E",4,1],["E",3,1],["K",3,2],["Q",3,2],["D",3,1]]}
 }))for(const l of [...LV0,...LV])if(l.t===t)Object.assign(l,b);
 // Situations 2 à 6 : 2 et 3 immobiles, 4 ils bougent, 5 ils commencent, 6 une seule vie. Solutions vérifiées.
 const VAR={
@@ -547,13 +566,42 @@ const VAR={
 "Le mur hors de vue":[
  {pa:6,sp:"EWPBR",me:{x:3,y:5},foes:[{x:3,y:1}],bombs:[{x:4,y:1,el:"E",c:3}],rocks:[{x:3,y:4},{x:4,y:6},{x:6,y:4},{x:7,y:6}],sol:[["E",0,3],["W",0,5]]},
  {g:"enferme l'ennemi caché dans un mur, puis fais exploser deux bombes sur lui.",pa:9,sp:"EWDPR",gc:1,me:{x:6,y:7},foes:[{x:3,y:3}],bombs:[],rocks:[{x:7,y:7},{x:0,y:6},{x:3,y:0},{x:3,y:4}],sol:[["E",2,6],["W",2,7],["E",4,3],["D",2,3]]},
- {g:"enferme l'ennemi caché dans un mur, puis fais exploser deux bombes sur lui.",pa:9,sp:"EWDPRBA",gc:1,first:1,me:{x:4,y:0},foes:[{x:7,y:3,mv:2,hit:1}],bombs:[],rocks:[{x:6,y:5},{x:6,y:3},{x:2,y:7},{x:7,y:2}],sol:[["E",4,4],["E",7,3],["W",7,0],["D",7,4]]},
- {g:"enferme l'ennemi caché dans un mur, puis touche-le avec deux bombes, à Combo V ou plus.",pa:12,sp:"METDPBRQAXKZOUW",pm:3,gc:5,first:1,me:{x:6,y:5},foes:[{x:2,y:2,mv:2,hit:1}],bombs:[],rocks:[{x:2,y:6},{x:6,y:2},{x:3,y:4},{x:7,y:5}],sol:[["E",5,3],["E",2,5],["W",6,3],["Z",6,5],["D",2,3]]},
- {g:"enferme un ennemi dans un mur, touche-le avec deux bombes à Combo V ou plus, puis survis à leur tour.",pa:12,sp:"METDPBRQAXKZOUW",pm:3,gc:5,first:1,life:1,surv:1,me:{x:6,y:0},foes:[{x:1,y:3,mv:2,hit:1},{x:0,y:2,mv:2,hit:1}],bombs:[],rocks:[{x:7,y:0},{x:4,y:2},{x:4,y:1},{x:7,y:1}],sol:[["E",4,4],["E",2,0],["W",6,4],["Z",6,0],["D",2,0],"end"]}]};
+ {g:"enferme l'ennemi caché dans un mur, puis fais exploser deux bombes sur lui.",pa:9,sp:"EWDPRBA",gc:1,first:1,me:{x:4,y:0},foes:[{x:7,y:3,mv:2,hit:1}],bombs:[],rocks:[{x:6,y:5},{x:6,y:3},{x:2,y:7},{x:7,y:2}],sol:[["E",4,4],["E",7,3],["W",7,0],["D",7,4]]}],
+"Amener une bombe":[
+ {sp:"WDPR",me:{x:3,y:6},foes:[{x:6,y:4}],bombs:[{x:5,y:6,el:"E",c:3}],rocks:[{x:5,y:3},{x:7,y:1},{x:7,y:7}],sol:[["W",2,6],["D",6,6]]},
+ {sp:"WDPRB",me:{x:3,y:6},foes:[{x:5,y:1}],bombs:[{x:5,y:5,el:"E",c:3}],rocks:[{x:6,y:4},{x:0,y:4},{x:0,y:1},{x:6,y:0}],sol:[["W",5,6],["D",5,2]]},
+ {sp:"WDPRBA",first:1,me:{x:5,y:6},foes:[{x:0,y:5,mv:2,hit:1}],bombs:[{x:3,y:7,el:"E",c:3}],rocks:[{x:5,y:4},{x:0,y:0},{x:3,y:1},{x:4,y:0}],sol:[["W",5,7],["D",1,7]]},
+ {sp:"WDPRBAX",first:1,me:{x:0,y:3},foes:[{x:6,y:3,mv:2,hit:1}],bombs:[{x:7,y:3,el:"E",c:3}],rocks:[{x:7,y:7},{x:6,y:2},{x:7,y:6},{x:3,y:7}],sol:[["W",1,3],["D",7,3]]}],
+"L'échange et le repli":[
+ {sp:"EXZDWP",me:{x:2,y:2},foes:[{x:1,y:1,hit:1,reach:7}],bombs:[],rocks:[{x:6,y:7},{x:2,y:4},{x:5,y:5}],sol:[["E",3,5],["X",3,5],["E",3,1],["Z",3,5],["D",2,2],"end"]},
+ {sp:"ETDPBRQAXKZOUW",me:{x:6,y:2},foes:[{x:7,y:1,hit:1,reach:7}],bombs:[],rocks:[{x:7,y:0},{x:1,y:7},{x:3,y:2},{x:0,y:3}],sol:[["E",2,3],["X",2,3],["E",7,3],["Z",2,3],["D",6,2],"end"]},
+ {sp:"ETDPBRQAXKZOUW",first:1,me:{x:3,y:4},foes:[{x:3,y:0,hit:1,reach:7,mv:2}],bombs:[],rocks:[{x:2,y:7},{x:3,y:3},{x:7,y:2},{x:4,y:2}],sol:[["E",5,5],["X",5,5],["E",4,3],["Z",5,5],["D",3,4],"end"]},
+ {sp:"ETDPBRQAXKZOUW",first:1,life:1,me:{x:2,y:7},foes:[{x:2,y:3,hit:1,reach:7,mv:2}],bombs:[],rocks:[{x:7,y:2},{x:2,y:6},{x:2,y:2},{x:3,y:5}],sol:[["E",5,7],["X",5,7],["E",3,6],["Z",5,7],["D",2,7],"end"]}],
+"Regrouper et charger":[
+ {sp:"ERZDAP",me:{x:2,y:6},foes:[{x:2,y:1},{x:5,y:3}],bombs:[],rocks:[{x:7,y:0},{x:6,y:7},{x:2,y:7}],sol:[["E",3,3],["R",2,1],["E",4,3],["Z",2,6],["D",4,3]]},
+ {sp:"ETDPBRQAXKZOUW",me:{x:1,y:4},foes:[{x:5,y:3},{x:2,y:1}],bombs:[],rocks:[{x:6,y:4},{x:3,y:4},{x:2,y:0},{x:4,y:1}],sol:[["E",4,3],["E",3,3],["R",2,1],["Z",1,4],["D",4,3]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,me:{x:2,y:6},foes:[{x:6,y:5,mv:2,hit:1},{x:3,y:0,mv:2,hit:1}],bombs:[],rocks:[{x:5,y:0},{x:7,y:4},{x:4,y:7},{x:7,y:7}],sol:[["E",5,4],["E",4,5],["R",3,2],["Z",2,6],["D",5,4]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,life:1,surv:1,me:{x:5,y:4},foes:[{x:3,y:7,mv:1,hit:1},{x:0,y:5,mv:1,hit:1}],bombs:[],rocks:[{x:0,y:7},{x:7,y:3},{x:7,y:5},{x:5,y:6}],sol:[["R",1,5],["E",3,6],["E",4,6],["Z",5,4],["D",4,6],"end"]}],
+"Botte, Aimantation, explosion":[
+ {sp:"EWAZDPRQ",me:{x:5,y:6},foes:[{x:1,y:7}],bombs:[],rocks:[{x:5,y:7},{x:4,y:6},{x:2,y:7}],sol:[["E",4,5],["E",7,5],["W",5,5],["A",1,5],["Z",5,6],["D",2,5]]},
+ {sp:"ETDPBRQAXKZOUW",me:{x:3,y:6},foes:[{x:3,y:2}],bombs:[],rocks:[{x:7,y:0},{x:3,y:5},{x:2,y:6},{x:4,y:2}],sol:[["E",0,3],["E",4,5],["W",4,6],["A",4,3],["Z",3,6],["D",3,3]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,me:{x:2,y:4},foes:[{x:5,y:6,mv:2,hit:1}],bombs:[],rocks:[{x:3,y:7},{x:3,y:4},{x:6,y:5},{x:4,y:6}],sol:[["E",3,5],["E",5,1],["W",2,5],["A",5,5],["Z",2,4],["D",5,4]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,life:1,surv:1,me:{x:6,y:3},foes:[{x:4,y:7,mv:2,hit:1}],bombs:[],rocks:[{x:5,y:0},{x:0,y:4},{x:6,y:4},{x:5,y:3}],sol:[["E",7,3],["E",7,4],["W",7,3],["A",7,7],["Z",6,3],["D",7,6],"end"]}],
+"Corriger l'échange":[
+ {sp:"EXWDPR",me:{x:6,y:7},foes:[{x:7,y:6}],bombs:[],rocks:[{x:7,y:1},{x:7,y:3},{x:3,y:5}],sol:[["E",4,7],["X",4,7],["E",7,5],["W",4,7],["D",7,7]]},
+ {sp:"ETDPBRQAXKZOUW",me:{x:2,y:0},foes:[{x:1,y:1}],bombs:[],rocks:[{x:5,y:2},{x:7,y:2},{x:7,y:0},{x:6,y:4}],sol:[["E",2,4],["X",2,4],["W",1,4],["E",0,0],["D",2,0]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,me:{x:3,y:2},foes:[{x:6,y:6,mv:2,hit:1}],bombs:[],rocks:[{x:4,y:3},{x:5,y:1},{x:1,y:3},{x:5,y:3}],sol:[["E",2,6],["X",2,6],["W",2,2],["E",6,6],["D",6,2]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,life:1,surv:1,me:{x:1,y:1},foes:[{x:3,y:5,mv:2,hit:1}],bombs:[],rocks:[{x:7,y:1},{x:3,y:3},{x:5,y:1},{x:0,y:6}],sol:[["E",4,0],["X",4,0],["E",4,4],["W",1,0],["D",1,4],"end"]}],
+"Le guerrier et Kaboom":[
+ {sp:"EKQDRP",me:{x:5,y:7},foes:[{x:2,y:3}],allies:[{x:2,y:4,g:"w"}],bombs:[],rocks:[{x:2,y:6},{x:5,y:5},{x:1,y:5}],sol:[["E",3,4],["E",2,5],["K",3,4],["Q",4,4],["D",3,4]]},
+ {sp:"ETDPBRQAXKZOUW",me:{x:4,y:4},foes:[{x:6,y:3}],allies:[{x:6,y:4,g:"w"}],bombs:[],rocks:[{x:3,y:3},{x:4,y:3},{x:6,y:7},{x:5,y:7}],sol:[["E",6,2],["E",5,3],["K",5,4],["Q",5,4],["D",5,3]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,me:{x:7,y:5},foes:[{x:3,y:5,mv:2,hit:1}],allies:[{x:4,y:5,g:"w",mv:2}],bombs:[],rocks:[{x:3,y:3},{x:4,y:2},{x:2,y:2},{x:5,y:1}],sol:[["E",5,5],["E",5,7],["K",5,5],["Q",5,6],["D",5,7]]},
+ {sp:"ETDPBRQAXKZOUW",first:1,life:1,surv:1,me:{x:0,y:3},foes:[{x:2,y:7,mv:2,hit:1}],allies:[{x:2,y:6,g:"w",mv:2}],bombs:[],rocks:[{x:5,y:4},{x:5,y:1},{x:0,y:1},{x:4,y:4}],sol:[["E",1,5],["E",2,5],["K",1,6],["Q",1,5],["D",1,5],"end"]}]};
 const kind=L=>L.first?(L.foes.some(f=>f.hit)?'ils attaquent en premier':'ils jouent en premier'):L.foes.some(f=>f.mv)?'ils bougent et frappent':'';
 function rule(L){if(!kind(L))return'';const m=Math.max(...L.foes.map(f=>f.mv||f.go||0)),H=L.foes.find(f=>f.hit),k=n=>n+' case'+(n>1?'s':'');
  return `<p><b>Mannequins :</b> ${L.first?'ils jouent avant toi'+(L.turns>1?', puis à la fin de chaque tour':'')+'. ':'ils jouent à la fin de ton tour. '}${L.foes[0].go?`Ils avancent de ${k(m)} vers le bas.`:`Ils avancent de ${k(m)} vers toi et contournent les murs.`+(H?` ${L.foes.every(f=>f.hit)?'Ils frappent':'Le premier frappe'} à ${k(H.reach||1)}${H.reach>1?', s\'ils ont la ligne de vue':''} : toi en priorité, sinon une bombe à leur portée. ${L.life===1?'Ils ont deux coups par tour, sur deux cibles différentes.':'Ils ont un coup par tour, puis avancent vers toi avec leurs PM restants.'} ${DMG(H)>1?'Un seul coup détruit une bombe.':L.life===1?'Toi et chaque bombe n\'avez qu\'une vie : un coup suffit.':'Toi et chaque bombe avez 2 vies, un coup en retire une.'}`:'')} Le cercle pointillé montre où ils iront.</p>`+((L.allies||[]).some(a=>a.mv)?`<p><b>Alliés :</b> ils jouent juste avant les mannequins et se déplacent de 2 cases.${L.allies.some(a=>a.g==='w')?' Le guerrier va au contact.':''}${L.allies.some(a=>a.g==='m')?' Le mage s\'éloigne.':''} Leur cercle est blanc.</p>`:'')}
-const goal=(L,v)=>v&&L.turns>1?L.g.replace(/, en un tour|en un tour, | dans le même tour|, sans bouger/g,'').replace(/^./,c=>c.toLowerCase()):L.g;
+const surv=(L,t)=>L.surv&&!t.includes('survis')?t.replace(/\.$/,', puis survis au tour ennemi.'):t;
+const goal=(L,v)=>surv(L,v&&L.turns>1?L.g.replace(/, en un tour|en un tour, | dans le même tour|, sans bouger/g,'').replace(/^./,c=>c.toLowerCase()):L.g);
 const sits=l=>l.free?1:1+(VAR[l.t]||[]).length,cur=(i,v)=>v?{...LV[i],...VAR[LV[i].t][v-1]}:LV[i];
 </script>
 <script>{
@@ -691,7 +739,7 @@ function showLose(t){const L=cur(li,vi);$('win').innerHTML=`<h3 id="wt" class="l
  $('win').hidden=false;$('wn').onclick=()=>open(li,0,vi);$('ws').onclick=demo;$('wn').focus({preventScroll:true})}
 let st=0;
 function say(t,ok){const e=$('say');clearTimeout(st);e.textContent=t;e.className=ok?'ok':'';if(!t)return;e.style.animation='none';void e.offsetWidth;e.style.animation='';st=setTimeout(()=>e.classList.add('out'),(ok?3500:1600)+t.length*38)}
-function open(i,scroll,v=0){clearTimeout(timer);hideWin();li=i;vi=v;const L=cur(i,v);s=start(L);was={};won=false;flash=[];hits=[];sel=L.sp[0];$('lt').textContent=L.t;$('lb').innerHTML=L.b;$('goal').innerHTML='<b>'+(L.free?'Libre :':'Objectif :')+'</b> '+goal(L,v)+(kind(L)?`<details${ruleOpen?' open':''}><summary>${(L.allies||[]).some(a=>a.mv)?'Comment jouent les ennemis et les alliés':'Comment jouent les ennemis'}</summary>${rule(L)}</details>`:'');const D=$('goal').querySelector('details');if(D)D.ontoggle=()=>{ruleOpen=D.open};say(L.first?'Les mannequins jouent en premier…':'');pre=won=!!L.first;draw();if(L.first)timer=setTimeout(begin,1300);save('roub-cur',L.t);
+function open(i,scroll,v=0){clearTimeout(timer);hideWin();li=i;vi=v;const L=cur(i,v);s=start(L);was={};won=false;flash=[];hits=[];sel=L.sp[0];$('lt').textContent=L.t;$('lb').innerHTML=v&&GR[L.q][0]==='Combinaisons'?`<p>Tous tes sorts ne servent pas. Pars de l'objectif et retrouve l'enchaînement.</p><details><summary>Revoir la leçon</summary>${L.b}</details>`:L.b;$('goal').innerHTML='<b>'+(L.free?'Libre :':'Objectif :')+'</b> '+goal(L,v)+(kind(L)?`<details${ruleOpen?' open':''}><summary>${(L.allies||[]).some(a=>a.mv)?'Comment jouent les ennemis et les alliés':'Comment jouent les ennemis'}</summary>${rule(L)}</details>`:'');const D=$('goal').querySelector('details');if(D)D.ontoggle=()=>{ruleOpen=D.open};say(L.first?'Les mannequins jouent en premier…':'');pre=won=!!L.first;draw();if(L.first)timer=setTimeout(begin,1300);save('roub-cur',L.t);
  if(scroll){for(const t of [$('tabs'),$('secs')]){const b=t.querySelector('[aria-current=true]');t.scrollLeft=b.offsetLeft-t.offsetLeft-16}}}
 function begin(){const L=cur(li,vi);s=opening(L);pre=won=false;hits=s.open.filter(e=>'dead hit me'.includes(e.t));const a=t=>hits.some(e=>e.t===t);say((a('dead')?'Ils ont détruit une de tes bombes. ':a('hit')?'Ils ont abîmé une de tes bombes. ':a('me')?'Ils t\'ont frappé. ':'Ils ont avancé. ')+'À toi.');draw()}
 function after(n,demo){const L=cur(li,vi),nw=n.ev.slice(s.ev.length),e=nw.find(z=>z.t==='boom')||nw.find(z=>z.t==='dead')||nw.find(z=>z.t==='burn')||nw.find(z=>z.t==='wall')||nw[nw.length-1]||0;hits=nw.filter(z=>'dead hit me burn'.includes(z.t));s=n;flash=e&&e.t==='boom'?e.cells:[];
