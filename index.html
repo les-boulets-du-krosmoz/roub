@@ -56,6 +56,8 @@ button:disabled{opacity:.45;cursor:default}
 .sim{position:relative;max-width:660px;background:#13292b;border:2px solid #2c5356;border-radius:14px;overflow:hidden}
 #goal{background:#f3e8cf;color:#2a1c0c;border-radius:10px;padding:12px 14px;margin:14px 0 0}
 #goal b{color:#a33a06}
+.sim,#sits,#tabs,#secs{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#board,#board *{outline:none!important}#board path:focus-visible{stroke:var(--acc);stroke-width:3}
 #board{display:block;width:100%;height:auto;background:linear-gradient(#274a3a,#1b352b);touch-action:manipulation}
 .hud{border-top:2px solid #2c5356;padding:12px}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -661,13 +663,13 @@ function draw(){const L=cur(li,vi),w=walls(s),next=pre||(!won&&(s.turn<L.turns||
 let wt=0;
 function hideWin(){clearTimeout(wt);$('win').hidden=true}
 function refCost(L){let z=opening(L);for(const a of L.sol)z=a==='end'?endTurn(z,L):cast(z,a[0],{x:a[1],y:a[2]});return z.spent}
-function showWin(){const L=cur(li,vi),mine=s.spent,ref=refCost(L),worse=mine>ref,[g,t]=GR[L.q],k=t.filter(n=>done.includes(n)).length,full=k===t.length,N2=LV[li+1],last=N2&&N2.q!==L.q,miss=t.length-k,LS=sit[L.t]||[],more=LS.length<sits(L);
+function showWin(){const L=cur(li,vi),mine=s.spent,ref=refCost(L),worse=mine>ref,[g,t]=GR[L.q],k=t.filter(n=>done.includes(n)).length,full=k===t.length,N2=LV[li+1],last=N2&&N2.q!==L.q,miss=t.length-k,all=(sit[L.t]||[]).length>=sits(L),more=vi<sits(L)-1;
  $('win').innerHTML=Array.from({length:28},(_,i)=>`<u style="left:${(i*37)%100}%;background:${['#ff7a33','#ffd34d','#7fcb82','#6fb0e8','#f3e8cf'][i%5]};animation-delay:${(i*7%12)/12}s"></u>`).join('')
- +`<h3 id="wt">${last&&full&&!more?'Section terminée !':'Réussi !'}</h3><p>${L.w}</p><p class="co">${worse?`Tu as dépensé ${mine} PA. Une solution existe à ${ref} PA.`:mine<ref?`${mine} PA dépensés : mieux que la solution prévue, à ${ref} PA !`:`${mine} PA dépensés, comme la solution prévue.`}</p><div class="pr" aria-hidden="true">${t.map(n=>`<i class="${done.includes(n)?'y':''}"></i>`).join('')}</div><p><b>${g} : ${k} sur ${t.length}</b>${last&&miss?`<br>Il te reste ${miss} exercice${miss>1?'s':''} à réussir dans cette section.`:''}</p>`
- +(more?`<button id="wn">Situation suivante (${LS.length} réussie${LS.length>1?'s':''} sur ${sits(L)})</button>`:'')+(N2?`<button id="${more?'wx':'wn'}">${last?(N2.free?'Passer au terrain libre':`Section suivante : ${GR[N2.q][0]}`):`Exercice suivant : ${N2.t}`}</button>`:'')
+ +`<h3 id="wt">${last&&full&&all?'Section terminée !':'Réussi !'}</h3><p>${L.w}</p><p class="co">${worse?`Tu as dépensé ${mine} PA. Une solution existe à ${ref} PA.`:mine<ref?`${mine} PA dépensés : mieux que la solution prévue, à ${ref} PA !`:`${mine} PA dépensés, comme la solution prévue.`}</p><div class="pr" aria-hidden="true">${t.map(n=>`<i class="${done.includes(n)?'y':''}"></i>`).join('')}</div><p><b>${g} : ${k} sur ${t.length}</b>${last&&miss?`<br>Il te reste ${miss} exercice${miss>1?'s':''} à réussir dans cette section.`:''}</p>`
+ +(more?`<button id="wn">Situation suivante</button>`:'')+(N2?`<button id="${more?'wx':'wn'}">${last?(N2.free?'Passer au terrain libre':`Section suivante : ${GR[N2.q][0]}`):`Exercice suivant : ${N2.t}`}</button>`:'')
  +(last&&miss?'<button id="wm">Finir cette section</button>':'')+(worse?`<button id="wq">Voir la solution à ${ref} PA</button>`:'')+'<button id="wr">Rejouer</button><button id="wc">Revoir le plateau</button>';
  $('win').hidden=false;const go=(i,v)=>{open(i,1,v??nextSit(LV[i]));$('lt').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
- const nx=$(more?'wx':'wn');if(N2&&nx)nx.onclick=()=>go(li+1,Math.min(vi,sits(N2)-1));if(more)$('wn').onclick=()=>{for(let k=1;k<=sits(L);k++){const q=(vi+k)%sits(L);if(!ok1(L.t,q))return go(li,q)}};if($('wm'))$('wm').onclick=()=>go(LV.findIndex(l=>l.q===L.q&&!done.includes(l.t)));
+ const nx=$(more?'wx':'wn');if(N2&&nx)nx.onclick=()=>go(li+1,more?Math.min(vi,sits(N2)-1):0);if(more)$('wn').onclick=()=>go(li,vi+1);if($('wm'))$('wm').onclick=()=>go(LV.findIndex(l=>l.q===L.q&&!done.includes(l.t)));
  $('wr').onclick=()=>open(li,0,vi);$('wc').onclick=hideWin;if(worse)$('wq').onclick=demo;($('wn')||$('wr')).focus({preventScroll:true})}
 // Encore gagnable ? Recherche courte de proche en proche depuis la position actuelle.
 function canWin(s0,L,soft){const end=performance.now()+150,seen=new Set;let q=[s0];while(q.length){const nx=[];for(const a of q){const k=[];if(a.turn<=L.turns)for(const z of L.sp)for(let x=0;x<N;x++)for(let y=0;y<N;y++){if(performance.now()>end)return!!soft;const n=cast(a,z,{x,y});if(n)k.push(n)}
@@ -707,6 +709,8 @@ function after(n,demo){const L=cur(li,vi),nw=n.ev.slice(s.ev.length),e=nw.find(z
 function play(c){if(won||!sel)return;clearTimeout(timer);const r=why(s,sel,c);if(r)return say(r);after(cast(s,sel,c))}
 $('board').onclick=e=>{const c=e.target.dataset.c;if(c){const[x,y]=c.split(',').map(Number);play({x,y})}};
 $('board').onpointerover=e=>{if(e.pointerType==='mouse')aim(e)};$('board').onpointerleave=()=>aim();$('board').onfocusin=aim;
+// Le doigt ou la souris ne donnent jamais le focus à une case : pas de contour après un appui long.
+$('board').onmousedown=e=>e.preventDefault();$('board').oncontextmenu=e=>e.preventDefault();
 $('board').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.c){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 $('spells').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;flash=[];draw();$('sp-'+sel).focus({preventScroll:true})}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i,1,nextSit(LV[+b.dataset.i]))};
@@ -780,7 +784,7 @@ $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(
 {const fig=(c,g)=>{const[a,b]=P(c);return `<g transform="translate(${a} ${b})"><ellipse cy="5" rx="19" ry="9" fill="#1d2b25" opacity=".35"/>${g}</g>`},bmb=(col,t)=>`<circle cy="-9" r="14.5" fill="${col}"/><circle cx="-6" cy="-15" r="3.5" fill="#fff" opacity=".65"/><path d="M9-25q2-8 9-6" stroke="#e8d6a8" stroke-width="2.5" fill="none"/><circle cx="19" cy="-31" r="4" fill="#ffb03b"/><text y="-4" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${t}</text>`;
 let o=`<path d="M0 0h${W}v${HT}H0z" fill="#1f3f32"/>`+DECO;for(let y=0;y<N;y++)for(let x=0;x<N;x++)o+=dia({x,y},y===3&&x>1&&x<6?'#ef7a62':(x+y)%2?'#c2b48f':'#d3c6a2');
 $('hero').setAttribute('viewBox',`0 0 ${W} ${HT}`);$('hero').innerHTML=o+fig({x:3,y:3},DUM)+fig({x:6,y:1},DUM)+fig({x:1,y:3},bmb(COL.E,'V'))+fig({x:5,y:3},DUM)+fig({x:6,y:3},bmb(COL.E,'IV'))+fig({x:2,y:6},bmb(COL.T,'II'))+fig({x:4,y:6},HERO)}
-function home(){const L=LV[li];$('go').textContent=(done.length?'Reprendre : ':'Commencer : ')+L.t;$('gs').innerHTML=GR.map(([g,t],q)=>{const l=t.map(n=>LV.find(z=>z.t===n)),a=l.reduce((k,z)=>k+sits(z),0),b=l.reduce((k,z)=>k+(sit[z.t]||[]).length,0);return `<button data-q="${q}">${g}<small>${l[0].free?'Sans objectif, tous les sorts':`${t.length} exercices, ${b} situation${b>1?'s':''} réussie${b>1?'s':''} sur ${a}`}</small>${l[0].free?'':`<i><b style="width:${b/a*100}%"></b></i>`}</button>`}).join('')}
+function home(){const L=LV[li];$('go').textContent=(done.length?'Reprendre : ':'Commencer : ')+L.t;$('gs').innerHTML=GR.map(([g,t],q)=>{const l=t.map(n=>LV.find(z=>z.t===n)),a=l.reduce((k,z)=>k+sits(z),0),b=l.reduce((k,z)=>k+(sit[z.t]||[]).length,0);return `<button data-q="${q}">${g}<small>${l[0].free?'Sans objectif, tous les sorts':`${t.length} exercice${t.length>1?'s':''}, ${b} situation${b>1?'s':''} réussie${b>1?'s':''} sur ${a}`}</small>${l[0].free?'':`<i><b style="width:${b/a*100}%"></b></i>`}</button>`}).join('')}
 const PG=['accueil','exercices','combos','tours','les-sorts','conseils'];
 function route(){const q=location.hash.slice(1),g=PG.includes(q)?q:'accueil';document.querySelectorAll('[data-p]').forEach(e=>{e.hidden=e.dataset.p!==g});document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+g;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('nav').scrollLeft=a.offsetLeft-60});if(g==='accueil')home();if(g==='exercices')for(const t of [$('tabs'),$('secs')]){const b=t.querySelector('[aria-current=true]');t.scrollLeft=b.offsetLeft-t.offsetLeft-16}scrollTo(0,0)}
 const toPage=g=>{if(location.hash==='#'+g)route();else location.hash=g};
