@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>École du Roublard</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Guide du Roublard pour les Noobs</title>
 <meta name="claude:search" content="Guide interactif en français pour apprendre à jouer Roublard dans Dofus. Site en plusieurs pages : accueil, 28 exercices en sept sections avec plusieurs situations chacun, calculateur de Combo, tours, sorts et conseils, chacune avec un exercice de placement sur une grille isométrique : bombes, Combo, murs, poussée, Aimantation, protection des bombes, Entourloupe. Suivi de recettes de tours à 12 PA par élément et des sorts à connaître. Barre de sorts de combat avec icônes, mannequins d'entraînement. Fond bleu pétrole, accents orange. Dans l'esprit des sites d'entraînement de classe.">
 <meta name="description" content="Apprends à jouer Roublard dans Dofus : 28 exercices de placement de bombes, un calculateur de Combo et des tours prêts à jouer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,7 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 #nav a[aria-current]{color:#fff;border-color:var(--acc)}#nav a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 [data-p][hidden]{display:none!important}
 #home{background:radial-gradient(120% 70% at 70% 0,#14686b,#0a4346 70%);color:#f2faf8}
-#home h1{font-size:clamp(46px,8vw,76px)}#home .he{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+#home h1{font-size:clamp(40px,6vw,64px);text-wrap:balance}#home .he{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
 @media(max-width:820px){#home .he{grid-template-columns:minmax(0,1fr)}}
 #hero{width:100%;height:auto;border-radius:16px;display:block}
 #go{background:var(--acc);color:#2a1002;min-height:54px;font-size:18px;margin-top:10px;text-align:left}
@@ -38,7 +38,7 @@ button:disabled{opacity:.45;cursor:default}
 #tabs .pp{display:flex;gap:4px;margin-top:auto}#tabs .pp i{width:14px;height:6px;border-radius:3px;background:#5c7c7a}#tabs .pp i.y{background:var(--acc)}
 </style>
 <nav id="nav" class="scroll" aria-label="Pages"><a href="#accueil">Accueil</a><a href="#exercices">Exercices</a><a href="#combos">Combos</a><a href="#tours">Tours</a><a href="#les-sorts">Sorts</a><a href="#conseils">Conseils</a></nav>
-<section class="band" id="home" data-p="accueil"><div class="he"><div><h1>École du Roublard</h1>
+<section class="band" id="home" data-p="accueil"><div class="he"><div><h1>Guide du Roublard pour les Noobs</h1>
 <p>Apprends à placer tes bombes, à les charger et à les garder en vie. Chaque exercice se joue en un ou deux tours, dans au moins cinq situations : au début les mannequins t'attendent, à la fin ils attaquent avant toi. Orienté PvM, Dofus 3.8.</p><button id="go"></button></div><svg id="hero" role="img" aria-label="Un artificier et ses bombes face à des mannequins"></svg></div><div id="gs"></div></section>
 <style>
 #play{background:radial-gradient(120% 70% at 70% 0,#14686b,#0a4346 70%);color:#f2faf8;padding-top:22px}
@@ -359,7 +359,7 @@ const LV0=[
  me:{x:4,y:6},foes:[{x:4,y:1,hit:1,reach:7}],bombs:[{x:1,y:6,el:'E',c:3}],pa:3,turns:1,sp:'X',ok:s=>s.turn>s.T&&!s.hm,sol:[]},
 {t:'Le mur hors de vue',b:'<p>L\'ennemi est caché : impossible de poser une bombe à côté de lui. Mais un mur n\'a pas besoin de ligne de vue, et Botte peut envoyer une bombe là où tu ne vois pas.</p><p>Vise la case collée à la bombe, du côté opposé à la direction voulue : elle part de 3 cases, même derrière un rocher. Tu peux aussi poser une bombe décalée exprès pour la pousser ensuite sur le côté.</p>',g:'enferme l\'ennemi caché dans un mur.',w:'Quand la case est inaccessible, cherche d\'où une bombe pourrait y glisser. C\'est la force de Botte.',
  me:{x:4,y:7},foes:[{x:4,y:3}],bombs:[{x:2,y:3,el:'E',c:3}],pa:6,turns:1,sp:'EW',ok:s=>s.foes.some((f,i)=>s.ev.some(e=>e.t==='wall'&&e.own&&e.foe===i)&&(!s.gc||boom(s,e=>e.cnt[i]>1&&e.hit[i]>=s.gc)))&&(!s.surv||(s.turn>s.T&&!s.hm)),sol:[]},
-{t:'Terrain libre',free:1,b:'<p>Aucun objectif : 12 PA et 5 PM par tour, tous les sorts de l\'école et les vraies relances. Teste un placement avant de le jouer.</p><p>Les ennemis ne bougent pas et ne frappent pas.</p>',g:'essaie autant que tu veux.',w:'',
+{t:'Terrain libre',free:1,b:'<p>Aucun objectif : 12 PA et 5 PM par tour, tous les sorts du guide et les vraies relances. Teste un placement avant de le jouer.</p><p>Les ennemis ne bougent pas et ne frappent pas.</p>',g:'essaie autant que tu veux.',w:'',
  me:{x:4,y:6},foes:[{x:4,y:3},{x:2,y:2},{x:6,y:1}],allies:[{x:2,y:5,g:'w'}],rocks:[{x:1,y:4},{x:6,y:4}],pa:12,pm:5,turns:99,sp:'METDPBRQAXKZOUW',ok:()=>false,sol:[]}];
 const GR=[['Les bases',['Le combo de départ','La réaction en chaîne','Le premier mur','Trois bombes, pas plus']],
 ['Déplacer l\'ennemi',['Pousser dans le mur','Garder l\'ennemi dans le mur','Pousser en diagonale','Attirer dans l\'explosion']],

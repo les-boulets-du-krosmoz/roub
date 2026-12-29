@@ -1,4 +1,4 @@
-# École du Roublard
+# Guide du Roublard pour les Noobs
 
 Site d'entraînement pour apprendre à jouer Roublard dans Dofus : exercices de placement sur grille, calculateur de Combo, tours prêts à jouer et fiches de sorts. Orienté PvM.
 
